@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import bcrypt from "bcrypt";
 
 const dataDir = path.resolve("data");
 const dataFile = path.join(dataDir, "store.json");
@@ -11,14 +12,20 @@ function isoDaysAgo(days) {
   return new Date(now.getTime() - days * day).toISOString();
 }
 
+const SALT_ROUNDS = 10;
+
+async function hashPw(pw) {
+  return bcrypt.hash(pw, SALT_ROUNDS);
+}
+
 const users = [
-  { id: "u-grandpa", username: "grandpa", password: "golf80", displayName: "할아버지" },
-  { id: "u-grandma", username: "grandma", password: "family1", displayName: "할머니" },
-  { id: "u-son1", username: "son1", password: "family1", displayName: "큰아들" },
-  { id: "u-son2", username: "son2", password: "family1", displayName: "작은아들" },
-  { id: "u-daughter", username: "daughter", password: "family1", displayName: "딸" },
-  { id: "u-soninlaw", username: "soninlaw", password: "family1", displayName: "사위" },
-  { id: "u-grandson", username: "grandson", password: "family1", displayName: "손자" }
+  { id: "u-grandpa", username: "grandpa", password: await hashPw("golf80"), displayName: "할아버지" },
+  { id: "u-grandma", username: "grandma", password: await hashPw("family1"), displayName: "할머니" },
+  { id: "u-son1", username: "son1", password: await hashPw("family1"), displayName: "큰아들" },
+  { id: "u-son2", username: "son2", password: await hashPw("family1"), displayName: "작은아들" },
+  { id: "u-daughter", username: "daughter", password: await hashPw("family1"), displayName: "딸" },
+  { id: "u-soninlaw", username: "soninlaw", password: await hashPw("family1"), displayName: "사위" },
+  { id: "u-grandson", username: "grandson", password: await hashPw("family1"), displayName: "손자" }
 ];
 
 const lessons = [

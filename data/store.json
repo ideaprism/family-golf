@@ -3,43 +3,43 @@
     {
       "id": "u-grandpa",
       "username": "grandpa",
-      "password": "golf80",
+      "password": "$2b$10$ezWmY0I8ou6C1MxlZe/r..1JCjXMmnRMBlaQKO2WBrKjh.3ByMAoK",
       "displayName": "할아버지"
     },
     {
       "id": "u-grandma",
       "username": "grandma",
-      "password": "family1",
+      "password": "$2b$10$xs39FpEm7nCQ0pbfUWus8eHTwBig87aWSZuT/pMpVyZCGBcUccmPa",
       "displayName": "할머니"
     },
     {
       "id": "u-son1",
       "username": "son1",
-      "password": "family1",
+      "password": "$2b$10$.Q017JTYIbsHRlViI1tW4.EEj6guSjF1bOxC81b3esJStisfug.ku",
       "displayName": "큰아들"
     },
     {
       "id": "u-son2",
       "username": "son2",
-      "password": "family1",
+      "password": "$2b$10$yGr/FBY69D.J74FenpeiZesp1dLyc1YAupo5hr..2S7JyZ26RYSpu",
       "displayName": "작은아들"
     },
     {
       "id": "u-daughter",
       "username": "daughter",
-      "password": "family1",
+      "password": "$2b$10$GkC/Syfv3TB797OPRZZEJep00B7oRrdXxIV90JMTISNOt20x.XKA2",
       "displayName": "딸"
     },
     {
       "id": "u-soninlaw",
       "username": "soninlaw",
-      "password": "family1",
+      "password": "$2b$10$3f2jA71suhs05mSCkr2i5eLzCJV5C0w1ml.Rfbf/4CVsPnq63uLm6",
       "displayName": "사위"
     },
     {
       "id": "u-grandson",
       "username": "grandson",
-      "password": "family1",
+      "password": "$2b$10$eH3LKq/JOqQGep5JENcXt.hsTCvZsOjEInnd83Lb0dRfHWSHpyCc6",
       "displayName": "손자"
     }
   ],
@@ -93,6 +93,21 @@
       "createdAt": "2026-03-30T07:27:34.555Z",
       "updatedAt": "2026-03-30T07:27:34.555Z",
       "deletedAt": null
+    },
+    {
+      "id": "lesson-1775083139604-h79hgq",
+      "authorId": "u-grandpa",
+      "title": "수정된 레슨 제목",
+      "summary": "테스트 요약",
+      "description": "",
+      "youtubeUrl": "https://youtube.com/watch?v=test",
+      "imageUrl": "",
+      "tags": [
+        "퍼팅"
+      ],
+      "createdAt": "2026-04-01T22:38:59.604Z",
+      "updatedAt": "2026-04-01T22:38:59.856Z",
+      "deletedAt": "2026-04-01T22:38:59.929Z"
     }
   ],
   "lessonReactions": [
@@ -123,6 +138,13 @@
       "userId": "u-grandpa",
       "emojiType": "fire",
       "createdAt": "2026-03-31T07:27:34.555Z"
+    },
+    {
+      "id": "lr-1775083139667-h7fvda",
+      "lessonId": "lesson-1775083139604-h79hgq",
+      "userId": "u-grandpa",
+      "emojiType": "fire",
+      "createdAt": "2026-04-01T22:38:59.667Z"
     }
   ],
   "lessonComments": [
@@ -154,6 +176,16 @@
       "content": "3-6-9 연습법 영상 링크 더 있으면 공유해주세요!",
       "createdAt": "2026-03-29T07:27:34.555Z",
       "updatedAt": "2026-03-29T07:27:34.555Z",
+      "deletedAt": null
+    },
+    {
+      "id": "lc-1775083139726-dwgoth",
+      "lessonId": "lesson-1775083139604-h79hgq",
+      "userId": "u-grandpa",
+      "parentCommentId": null,
+      "content": "테스트 댓글입니다",
+      "createdAt": "2026-04-01T22:38:59.726Z",
+      "updatedAt": "2026-04-01T22:38:59.726Z",
       "deletedAt": null
     }
   ],
@@ -302,6 +334,22 @@
       "playedAt": "2026-03-30",
       "createdAt": "2026-03-30T07:27:34.555Z",
       "updatedAt": "2026-03-30T07:27:34.555Z"
+    },
+    {
+      "id": "score-1775083139533-kp8fu2",
+      "userId": "u-grandpa",
+      "playType": "screen",
+      "parTotal": 72,
+      "scoreTotal": 76,
+      "eagleCount": 0,
+      "birdieCount": 3,
+      "parCount": 10,
+      "bogey1Count": 3,
+      "bogey2Count": 1,
+      "bogey3plusCount": 0,
+      "playedAt": "2026-04-01",
+      "createdAt": "2026-04-01T22:38:59.533Z",
+      "updatedAt": "2026-04-01T22:38:59.533Z"
     }
   ]
 }

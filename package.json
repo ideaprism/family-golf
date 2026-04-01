@@ -8,5 +8,8 @@
     "dev": "node src/server.js",
     "test": "node tests/run-tests.mjs",
     "seed": "node scripts/seed-mock-data.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0"
   }
 }

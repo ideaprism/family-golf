@@ -6,38 +6,13 @@ const dataFile = path.join(dataDir, "store.json");
 
 const defaultData = {
   users: [
-    {
-      id: "u-grandpa",
-      username: "grandpa",
-      password: "golf80",
-      displayName: "Grandpa"
-    },
-    {
-      id: "u-grandma",
-      username: "grandma",
-      password: "family1",
-      displayName: "Grandma"
-    },
-    { id: "u-son1", username: "son1", password: "family1", displayName: "Son 1" },
-    { id: "u-son2", username: "son2", password: "family1", displayName: "Son 2" },
-    {
-      id: "u-daughter",
-      username: "daughter",
-      password: "family1",
-      displayName: "Daughter"
-    },
-    {
-      id: "u-soninlaw",
-      username: "soninlaw",
-      password: "family1",
-      displayName: "Son-in-law"
-    },
-    {
-      id: "u-grandson",
-      username: "grandson",
-      password: "family1",
-      displayName: "Grandson"
-    }
+    { id: "u-grandpa", username: "grandpa", password: "$2b$10$xPTfHlbcCsMJ8OMPUb4Af.FYl4KDQP0Z1bEUoXUBnC/enffTm/lpC", displayName: "할아버지" },
+    { id: "u-grandma", username: "grandma", password: "$2b$10$Wu9jMdKSgO7puTKcKwQZBeEykOqu1eGEsn.s8FINS2tLO8/7pnh/C", displayName: "할머니" },
+    { id: "u-son1",    username: "son1",    password: "$2b$10$Wu9jMdKSgO7puTKcKwQZBeEykOqu1eGEsn.s8FINS2tLO8/7pnh/C", displayName: "큰아들" },
+    { id: "u-son2",    username: "son2",    password: "$2b$10$Wu9jMdKSgO7puTKcKwQZBeEykOqu1eGEsn.s8FINS2tLO8/7pnh/C", displayName: "작은아들" },
+    { id: "u-daughter",username: "daughter",password: "$2b$10$Wu9jMdKSgO7puTKcKwQZBeEykOqu1eGEsn.s8FINS2tLO8/7pnh/C", displayName: "딸" },
+    { id: "u-soninlaw",username: "soninlaw",password: "$2b$10$Wu9jMdKSgO7puTKcKwQZBeEykOqu1eGEsn.s8FINS2tLO8/7pnh/C", displayName: "사위" },
+    { id: "u-grandson",username: "grandson",password: "$2b$10$Wu9jMdKSgO7puTKcKwQZBeEykOqu1eGEsn.s8FINS2tLO8/7pnh/C", displayName: "손자" }
   ],
   lessons: [],
   lessonReactions: [],
