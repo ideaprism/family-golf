@@ -18,8 +18,11 @@
     <main>
       <section id="home" class="tab-content active">
         <h2>홈</h2>
-        <p>레슨, 게시판, 능력치 현황을 한눈에 확인하세요.</p>
-        <div id="home-summary" class="card-grid"></div>
+        <div id="home-summary" class="home-stats card-grid"></div>
+        <h3 class="feed-heading">최근 레슨</h3>
+        <div id="home-lessons" class="card-grid"></div>
+        <h3 class="feed-heading">최근 게시판</h3>
+        <div id="home-posts" class="card-grid"></div>
       </section>
 
       <section id="lessons" class="tab-content">
@@ -35,6 +38,13 @@
           <textarea name="description" placeholder="설명"></textarea>
           <button type="submit" class="primary">레슨 저장</button>
         </form>
+        <div class="filter-bar">
+          <div id="lesson-tag-filter" class="tag-filter"></div>
+          <select id="lesson-sort">
+            <option value="recent">최신순</option>
+            <option value="reaction">반응순</option>
+          </select>
+        </div>
         <div id="lesson-list" class="card-grid"></div>
       </section>
 
@@ -54,6 +64,15 @@
           <textarea name="content" placeholder="내용" required></textarea>
           <button type="submit" class="primary">게시글 저장</button>
         </form>
+        <div class="filter-bar">
+          <div id="post-category-filter" class="tag-filter">
+            <button class="tag-btn active" data-cat="">전체</button>
+            <button class="tag-btn" data-cat="equipment">장비 자랑</button>
+            <button class="tag-btn" data-cat="knowhow">나만의 노하우</button>
+            <button class="tag-btn" data-cat="question">질문</button>
+            <button class="tag-btn" data-cat="review">라운딩 후기</button>
+          </div>
+        </div>
         <div id="post-list" class="card-grid"></div>
       </section>
 
@@ -79,17 +98,33 @@
           </div>
           <button type="submit" class="primary">스코어 저장</button>
         </form>
-        <div class="mode-row">
-          <button data-mode="screen" class="mode-button">스크린</button>
-          <button data-mode="field" class="mode-button">필드</button>
-          <button data-mode="merged" class="mode-button active">겹쳐보기</button>
+        <div class="ability-controls">
+          <select id="ability-user-select"></select>
+          <div class="mode-row">
+            <button data-mode="screen" class="mode-button">스크린</button>
+            <button data-mode="field" class="mode-button">필드</button>
+            <button data-mode="merged" class="mode-button active">겹쳐보기</button>
+          </div>
         </div>
-        <div id="ability-chart" class="card"></div>
+        <div id="ability-chart" class="card">
+          <canvas id="radar-canvas"></canvas>
+          <div id="ability-insight" class="ability-insight"></div>
+        </div>
       </section>
 
       <section id="me" class="tab-content">
         <h2>내정보</h2>
         <div id="me-panel" class="card"></div>
+        <div id="me-contents" class="hidden">
+          <h3 class="feed-heading">내가 쓴 레슨</h3>
+          <div id="me-lessons" class="card-grid"></div>
+          <h3 class="feed-heading">내가 쓴 게시글</h3>
+          <div id="me-posts" class="card-grid"></div>
+          <h3 class="feed-heading">내 스코어 기록</h3>
+          <div id="me-scores" class="card-grid"></div>
+          <h3 class="feed-heading">내가 쓴 댓글</h3>
+          <div id="me-comments" class="card-grid"></div>
+        </div>
       </section>
     </main>
 
@@ -104,8 +139,8 @@
     <dialog id="login-dialog">
       <form id="login-form" method="dialog" class="dialog-form">
         <h3>로그인</h3>
-        <input name="username" placeholder="아이디" required />
-        <input name="password" type="password" placeholder="비밀번호" required />
+        <input name="username" placeholder="아이디" autocomplete="username" required />
+        <input name="password" type="password" placeholder="비밀번호" autocomplete="current-password" required />
         <div class="dialog-actions">
           <button value="cancel" class="ghost">취소</button>
           <button value="default" class="primary">로그인</button>
@@ -113,6 +148,54 @@
       </form>
     </dialog>
 
+    <!-- 범용 텍스트 입력 모달 -->
+    <dialog id="text-dialog">
+      <form id="text-dialog-form" class="dialog-form">
+        <h3 id="text-dialog-title">입력</h3>
+        <textarea id="text-dialog-input" rows="4" placeholder="내용을 입력하세요."></textarea>
+        <div class="dialog-actions">
+          <button type="button" id="text-dialog-cancel" class="ghost">취소</button>
+          <button type="submit" class="primary">확인</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 레슨 수정 모달 -->
+    <dialog id="edit-lesson-dialog">
+      <form id="edit-lesson-form" class="dialog-form">
+        <h3>레슨 수정</h3>
+        <input id="edit-lesson-title" placeholder="제목" required />
+        <input id="edit-lesson-youtube" placeholder="유튜브 URL" required />
+        <input id="edit-lesson-tags" placeholder="태그 (쉼표로 구분)" />
+        <textarea id="edit-lesson-summary" placeholder="요약" rows="2"></textarea>
+        <textarea id="edit-lesson-desc" placeholder="설명" rows="3"></textarea>
+        <div class="dialog-actions">
+          <button type="button" id="edit-lesson-cancel" class="ghost">취소</button>
+          <button type="submit" class="primary">저장</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- 게시글 수정 모달 -->
+    <dialog id="edit-post-dialog">
+      <form id="edit-post-form" class="dialog-form">
+        <h3>게시글 수정</h3>
+        <select id="edit-post-category">
+          <option value="equipment">장비 자랑</option>
+          <option value="knowhow">나만의 노하우</option>
+          <option value="question">질문</option>
+          <option value="review">라운딩 후기</option>
+        </select>
+        <input id="edit-post-title" placeholder="제목" required />
+        <textarea id="edit-post-content" placeholder="내용" rows="5" required></textarea>
+        <div class="dialog-actions">
+          <button type="button" id="edit-post-cancel" class="ghost">취소</button>
+          <button type="submit" class="primary">저장</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
     <script type="module" src="/app.js"></script>
   </body>
 </html>

@@ -2,6 +2,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { URL } from "node:url";
+import bcrypt from "bcrypt";
 
 import { computeAverageAbilityFromScoreEntries } from "./services/ability-service.js";
 import {
@@ -129,10 +130,12 @@ const server = http.createServer(async (req, res) => {
   try {
     if (pathname === "/api/auth/login" && method === "POST") {
       const body = await readBody(req);
-      const found = store.users.find(
-        (u) => u.username === body.username && u.password === body.password
-      );
+      const found = store.users.find((u) => u.username === body.username);
       if (!found) return sendJson(res, 401, { error: "아이디 또는 비밀번호가 올바르지 않습니다." });
+      const match = found.password.startsWith("$2")
+        ? await bcrypt.compare(String(body.password || ""), found.password)
+        : found.password === body.password; // 미해시 fallback
+      if (!match) return sendJson(res, 401, { error: "아이디 또는 비밀번호가 올바르지 않습니다." });
       const token = createSession(found.id);
       return sendJson(res, 200, {
         token,
@@ -507,6 +510,46 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 201, { item: row });
     }
 
+    if (pathname === "/api/scores" && method === "GET") {
+      if (denyIfNoUser(res, user)) return;
+      const scores = store.scores.filter((x) => x.userId === user.id)
+        .sort((a, b) => b.playedAt.localeCompare(a.playedAt));
+      return sendJson(res, 200, { items: scores });
+    }
+
+    if (pathname.startsWith("/api/scores/") && method === "PATCH") {
+      if (denyIfNoUser(res, user)) return;
+      const id = pathname.split("/")[3];
+      const row = store.scores.find((x) => x.id === id);
+      if (!row) return sendJson(res, 404, { error: "기록을 찾을 수 없습니다." });
+      if (row.userId !== user.id) return sendJson(res, 403, { error: "본인 기록만 수정할 수 있습니다." });
+      const body = await readBody(req);
+      row.playType = String(body.playType ?? row.playType);
+      row.parTotal = Number(body.parTotal ?? row.parTotal);
+      row.scoreTotal = Number(body.scoreTotal ?? row.scoreTotal);
+      row.eagleCount = Number(body.eagleCount ?? row.eagleCount);
+      row.birdieCount = Number(body.birdieCount ?? row.birdieCount);
+      row.parCount = Number(body.parCount ?? row.parCount);
+      row.bogey1Count = Number(body.bogey1Count ?? row.bogey1Count);
+      row.bogey2Count = Number(body.bogey2Count ?? row.bogey2Count);
+      row.bogey3plusCount = Number(body.bogey3plusCount ?? row.bogey3plusCount);
+      row.playedAt = String(body.playedAt ?? row.playedAt);
+      row.updatedAt = new Date().toISOString();
+      saveStore(store);
+      return sendJson(res, 200, { item: row });
+    }
+
+    if (pathname.startsWith("/api/scores/") && method === "DELETE") {
+      if (denyIfNoUser(res, user)) return;
+      const id = pathname.split("/")[3];
+      const idx = store.scores.findIndex((x) => x.id === id);
+      if (idx === -1) return sendJson(res, 404, { error: "기록을 찾을 수 없습니다." });
+      if (store.scores[idx].userId !== user.id) return sendJson(res, 403, { error: "본인 기록만 삭제할 수 있습니다." });
+      store.scores.splice(idx, 1);
+      saveStore(store);
+      return sendJson(res, 200, { ok: true });
+    }
+
     if (pathname === "/api/abilities" && method === "GET") {
       const userId = requestUrl.searchParams.get("userId");
       const playType = requestUrl.searchParams.get("playType") || "merged";
@@ -523,8 +566,33 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === "/api/users" && method === "GET") {
+      if (denyIfNoUser(res, user)) return;
       return sendJson(res, 200, {
         items: store.users.map((u) => publicUser(u.id, store))
+      });
+    }
+
+    if (pathname === "/api/me/contents" && method === "GET") {
+      if (!user) return sendJson(res, 401, { error: "로그인이 필요합니다." });
+      const myLessons = store.lessons
+        .filter((x) => x.authorId === user.id && !x.deletedAt)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .map((x) => ({ ...x, author: publicUser(x.authorId, store) }));
+      const myPosts = store.posts
+        .filter((x) => x.authorId === user.id && !x.deletedAt)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .map((x) => ({ ...x, author: publicUser(x.authorId, store) }));
+      const myLessonComments = store.lessonComments
+        .filter((x) => x.userId === user.id && !x.deletedAt)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      const myPostComments = store.postComments
+        .filter((x) => x.userId === user.id && !x.deletedAt)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      return sendJson(res, 200, {
+        lessons: myLessons,
+        posts: myPosts,
+        lessonComments: myLessonComments,
+        postComments: myPostComments
       });
     }
 

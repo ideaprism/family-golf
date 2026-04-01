@@ -2,3 +2,6 @@ node_modules/
 dev.out.log
 dev.err.log
 .DS_Store
+# 런타임 데이터 — 비밀번호 해시 포함, 직접 커밋하지 않음
+data/store.json
+

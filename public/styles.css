@@ -235,19 +235,95 @@ textarea {
   background: linear-gradient(120deg, #1c7a63, var(--brand-2));
 }
 
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #2a3a4a;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 200;
+  max-width: 90vw;
+  text-align: center;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.toast-error { background: #c0392b; }
+.toast.toast-info  { background: #176b58; }
+
+/* ── 삭제 확인 토스트 ── */
+.confirm-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(12,27,41,0.15);
+  padding: 14px 18px;
+  z-index: 200;
+  min-width: 240px;
+  max-width: 90vw;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.confirm-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.confirm-toast p {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+button.danger {
+  background: #c0392b;
+  border-color: #a93226;
+  color: #fff;
+}
+
+/* ── 인라인 댓글 폼 ── */
+.inline-comment-form {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.inline-comment-form textarea {
+  margin: 0;
+  min-height: 68px;
+}
+
+/* ── dialog 공통 ── */
 dialog {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 480px;
+  width: 92vw;
+}
+dialog::backdrop {
+  background: rgba(10, 20, 30, 0.45);
 }
 
 .dialog-form {
-  min-width: 280px;
+  min-width: 0;
 }
 
 .dialog-actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+  margin-top: 8px;
 }
 
 @media (min-width: 900px) {
@@ -265,4 +341,147 @@ dialog {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ── 홈 통계 카드 ── */
+.home-stats {
+  grid-template-columns: repeat(3, 1fr) !important;
+  margin-bottom: 4px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px !important;
+}
+
+.stat-icon { font-size: 1.6rem; line-height: 1; }
+.stat-num  { font-size: 1.5rem; font-weight: 700; color: var(--brand); line-height: 1.1; }
+.stat-label { font-size: 0.78rem; color: var(--sub); margin-top: 2px; }
+
+/* ── 피드 카드 ── */
+.feed-heading {
+  margin: 18px 0 6px;
+  font-size: 1rem;
+  color: var(--sub);
+}
+
+.feed-card {
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+.feed-card:hover { box-shadow: 0 10px 28px rgba(12,27,41,0.1); }
+
+.feed-tag { margin-bottom: 4px; }
+
+/* ── 태그 ── */
+.tag {
+  display: inline-block;
+  background: #e8f3ef;
+  color: #0c5b4a;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.78rem;
+  margin-right: 4px;
+}
+
+/* ── 필터 바 ── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.tag-filter {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.tag-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--sub);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tag-btn.active, .tag-btn:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.filter-bar select {
+  width: auto;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+button.danger-ghost {
+  background: #fff5f5;
+  border-color: #e8a0a0;
+  color: #c0392b;
+}
+
+/* ── 내정보 ── */
+.me-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.me-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand), #24856d);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.comment-item p { margin: 4px 0; }
+
+.score-item { padding: 10px 12px !important; }
+.score-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.score-detail { margin: 4px 0 6px !important; }
+
+#radar-canvas {
+  max-width: 380px;
+  margin: 0 auto;
+  display: block;
+}
+
+.ability-insight {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: var(--sub);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.ability-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.ability-controls select {
+  width: auto;
+  margin: 0;
+  flex: 1 1 120px;
 }
