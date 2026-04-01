@@ -1,0 +1,12 @@
+{
+  "name": "family-golf",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "test": "node tests/run-tests.mjs",
+    "seed": "node scripts/seed-mock-data.js"
+  }
+}

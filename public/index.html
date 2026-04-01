@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>가족 골프</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>가족 골프</h1>
+        <p class="subtitle">할아버지가 올리고, 가족이 반응합니다.</p>
+      </div>
+      <button id="auth-button" class="ghost">로그인</button>
+    </header>
+
+    <main>
+      <section id="home" class="tab-content active">
+        <h2>홈</h2>
+        <p>레슨, 게시판, 능력치 현황을 한눈에 확인하세요.</p>
+        <div id="home-summary" class="card-grid"></div>
+      </section>
+
+      <section id="lessons" class="tab-content">
+        <div class="title-row">
+          <h2>레슨</h2>
+          <button id="toggle-lesson-form" class="primary">레슨 작성</button>
+        </div>
+        <form id="lesson-form" class="card hidden">
+          <input name="title" placeholder="제목" required />
+          <input name="youtubeUrl" placeholder="유튜브 URL" required />
+          <input name="tags" placeholder="태그 (쉼표로 구분)" />
+          <textarea name="summary" placeholder="요약"></textarea>
+          <textarea name="description" placeholder="설명"></textarea>
+          <button type="submit" class="primary">레슨 저장</button>
+        </form>
+        <div id="lesson-list" class="card-grid"></div>
+      </section>
+
+      <section id="posts" class="tab-content">
+        <div class="title-row">
+          <h2>게시판</h2>
+          <button id="toggle-post-form" class="primary">게시글 작성</button>
+        </div>
+        <form id="post-form" class="card hidden">
+          <select name="category">
+            <option value="equipment">장비 자랑</option>
+            <option value="knowhow">나만의 노하우</option>
+            <option value="question">질문</option>
+            <option value="review">라운딩 후기</option>
+          </select>
+          <input name="title" placeholder="제목" required />
+          <textarea name="content" placeholder="내용" required></textarea>
+          <button type="submit" class="primary">게시글 저장</button>
+        </form>
+        <div id="post-list" class="card-grid"></div>
+      </section>
+
+      <section id="ability" class="tab-content">
+        <div class="title-row">
+          <h2>능력치</h2>
+          <button id="toggle-score-form" class="primary">스코어 입력</button>
+        </div>
+        <form id="score-form" class="card hidden">
+          <select name="playType">
+            <option value="screen">스크린</option>
+            <option value="field">필드</option>
+          </select>
+          <div class="two-col">
+            <input type="number" name="parTotal" placeholder="기준타수" required />
+            <input type="number" name="scoreTotal" placeholder="최종 스코어" required />
+            <input type="number" name="eagleCount" placeholder="이글 수" required />
+            <input type="number" name="birdieCount" placeholder="버디 수" required />
+            <input type="number" name="parCount" placeholder="파 수" required />
+            <input type="number" name="bogey1Count" placeholder="1오버 수" required />
+            <input type="number" name="bogey2Count" placeholder="2오버 수" required />
+            <input type="number" name="bogey3plusCount" placeholder="3오버 이상 수" required />
+          </div>
+          <button type="submit" class="primary">스코어 저장</button>
+        </form>
+        <div class="mode-row">
+          <button data-mode="screen" class="mode-button">스크린</button>
+          <button data-mode="field" class="mode-button">필드</button>
+          <button data-mode="merged" class="mode-button active">겹쳐보기</button>
+        </div>
+        <div id="ability-chart" class="card"></div>
+      </section>
+
+      <section id="me" class="tab-content">
+        <h2>내정보</h2>
+        <div id="me-panel" class="card"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-tabs">
+      <button data-tab="home" class="active">홈</button>
+      <button data-tab="lessons">레슨</button>
+      <button data-tab="posts">게시판</button>
+      <button data-tab="ability">능력치</button>
+      <button data-tab="me">내정보</button>
+    </nav>
+
+    <dialog id="login-dialog">
+      <form id="login-form" method="dialog" class="dialog-form">
+        <h3>로그인</h3>
+        <input name="username" placeholder="아이디" required />
+        <input name="password" type="password" placeholder="비밀번호" required />
+        <div class="dialog-actions">
+          <button value="cancel" class="ghost">취소</button>
+          <button value="default" class="primary">로그인</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
